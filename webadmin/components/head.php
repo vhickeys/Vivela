@@ -10,9 +10,9 @@
     <meta name="author" content="">
     <meta name="robots" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Dbandzee LTD.">
-    <meta property="og:title" content="Dbandzee LTD.">
-    <meta property="og:description" content="Dbandzee LTD.">
+    <meta name="description" content="Vivela LTD.">
+    <meta property="og:title" content="Vivela LTD.">
+    <meta property="og:description" content="Vivela LTD.">
     <meta property="og:image" content="social-image.png">
     <meta name="format-detection" content="telephone=no">
 
@@ -23,7 +23,7 @@
     <link rel="manifest" href="images/favicon/site.webmanifest"> -->
 
     <!-- PAGE TITLE HERE -->
-    <title><?php echo $title ?? "Dbandzee LTD" ?> | Dbandzee LTD.</title>
+    <title><?php echo $title ?? "Vivela LTD" ?> | Vivela LTD.</title>
 
     <link href="vendor/bootstrap-select/dist/css/bootstrap-select.min.css" rel="stylesheet">
     <link href="vendor/swiper/css/swiper-bundle.min.css" rel="stylesheet">

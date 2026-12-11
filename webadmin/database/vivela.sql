@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Mar 23, 2026 at 02:12 AM
+-- Generation Time: Dec 11, 2026 at 10:27 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -18,8 +18,30 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `dbandzee`
+-- Database: `vivela`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `categories`
+--
+
+CREATE TABLE `categories` (
+  `id` int(11) NOT NULL,
+  `name` varchar(150) NOT NULL,
+  `slug` varchar(180) NOT NULL,
+  `description` text DEFAULT NULL,
+  `status` enum('active','inactive') NOT NULL DEFAULT 'active',
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `categories`
+--
+
+INSERT INTO `categories` (`id`, `name`, `slug`, `description`, `status`, `created_at`) VALUES
+(1, 'Shirts', 'shirts', 'Shirts', 'active', '2026-12-11 18:25:13');
 
 -- --------------------------------------------------------
 
@@ -37,6 +59,56 @@ CREATE TABLE `contacts` (
   `message` longtext DEFAULT NULL,
   `date` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `order_requests`
+--
+
+CREATE TABLE `order_requests` (
+  `id` int(11) NOT NULL,
+  `full_name` varchar(120) NOT NULL,
+  `phone` varchar(30) NOT NULL,
+  `item` varchar(255) DEFAULT NULL,
+  `message` text DEFAULT NULL,
+  `status` enum('new','contacted','completed') NOT NULL DEFAULT 'new',
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `order_requests`
+--
+
+INSERT INTO `order_requests` (`id`, `full_name`, `phone`, `item`, `message`, `status`, `created_at`) VALUES
+(1, 'Victor Olamide Osaronwafor', '08188059316', 'Oxblood Shirt', 'I want an Ox Blood TShirt', 'contacted', '2026-12-11 21:24:15');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `products`
+--
+
+CREATE TABLE `products` (
+  `id` int(11) NOT NULL,
+  `category_id` int(11) DEFAULT NULL,
+  `name` varchar(200) NOT NULL,
+  `slug` varchar(220) NOT NULL,
+  `description` varchar(255) DEFAULT NULL,
+  `price` decimal(12,2) NOT NULL DEFAULT 0.00,
+  `image` varchar(255) DEFAULT NULL,
+  `badge` varchar(30) DEFAULT NULL,
+  `status` enum('active','inactive') NOT NULL DEFAULT 'active',
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `products`
+--
+
+INSERT INTO `products` (`id`, `category_id`, `name`, `slug`, `description`, `price`, `image`, `badge`, `status`, `created_at`) VALUES
+(1, 1, 'Black Branded Shirt', 'black-branded-shirt', 'Black Branded Shirt from Vivela Clothing Line', 10000.00, 'prd_6b1c40c80bcf1.jpg', 'New', 'active', '2026-12-11 18:28:24'),
+(2, 1, 'Oxblood Vivela Shirt', 'oxblood-vivela-shirt', 'Oxblood Vivela Branded T-Shirt', 100000.00, 'prd_6b1c4286e79aa.jpg', 'New', 'active', '2026-12-11 18:35:50');
 
 -- --------------------------------------------------------
 
@@ -124,7 +196,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `full_name`, `email`, `phone`, `address`, `profile_photo`, `password`, `role`, `access`, `date_created`) VALUES
-(1, 'Admin', 'admin@dbandzee.com', NULL, NULL, NULL, '$2y$10$gZtuq5J4ggRpzI93TsRMPefqGORf7Wzm1lt.SXNisHTtS4oh/A3He', 2, NULL, '2026-03-21 22:06:57');
+(1, 'Vivela Fort', 'admin@vivelafort.com', NULL, NULL, NULL, '$2y$10$SHIYSUGAL6BXOlKrZPEdyuzWafvAohnrzBQmAGvgc5eMrxMGi9kkq', 2, NULL, '2026-12-11 14:08:08');
 
 -- --------------------------------------------------------
 
@@ -154,10 +226,31 @@ INSERT INTO `visitors` (`id`, `ip_address`, `page_url`, `date`) VALUES
 --
 
 --
+-- Indexes for table `categories`
+--
+ALTER TABLE `categories`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `slug` (`slug`);
+
+--
 -- Indexes for table `contacts`
 --
 ALTER TABLE `contacts`
   ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `order_requests`
+--
+ALTER TABLE `order_requests`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `products`
+--
+ALTER TABLE `products`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `slug` (`slug`),
+  ADD KEY `fk_products_category` (`category_id`);
 
 --
 -- Indexes for table `services`
@@ -188,10 +281,28 @@ ALTER TABLE `visitors`
 --
 
 --
+-- AUTO_INCREMENT for table `categories`
+--
+ALTER TABLE `categories`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
 -- AUTO_INCREMENT for table `contacts`
 --
 ALTER TABLE `contacts`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `order_requests`
+--
+ALTER TABLE `order_requests`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `products`
+--
+ALTER TABLE `products`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `services`
@@ -216,6 +327,16 @@ ALTER TABLE `users`
 --
 ALTER TABLE `visitors`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `products`
+--
+ALTER TABLE `products`
+  ADD CONSTRAINT `fk_products_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`) ON DELETE SET NULL;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

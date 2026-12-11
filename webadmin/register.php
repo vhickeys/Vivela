@@ -20,7 +20,7 @@ include_once('components/head.php');
             <div class="col-md-4 col-sm-12 position-absolute top-50 start-50 translate-middle">
                 <div class="card">
                     <div class="card-header">
-                        <a href="javascript:void(0)"><img src="../assets/images/settings/<?= $webSetting['logo'] ?? 'Dbandzee Logo' ?>" class="img-fluid" width="40%" alt="Dbandzee Logo"></a>
+                        <a href="javascript:void(0)"><img src="../assets/vivela_logo_black.png" class="img-fluid" width="40%" alt="Vivela Logo"></a>
                         <h4 class="card-title">Sign up Admin</h4>
                     </div>
                     <div class="card-body">

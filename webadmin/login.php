@@ -28,7 +28,7 @@ include_once('components/head.php');
 
                                 <div class="card-body">
                                     <div class="logo-header text-center">
-                                        <a href="javascript:void(0)"><img src="../assets/images/settings/<?= $webSetting['logo'] ?? 'dbandzee-logo.png' ?>" class="img-fluid" width="40%" alt="Dbandzee Nigeria Logo"></a>
+                                        <a href="javascript:void(0)"><img src="../assets/vivela_logo_black.png" class="img-fluid" width="40%" alt="Vivela Nigeria Logo"></a>
                                     </div>
 
                                     <nav>
@@ -44,7 +44,7 @@ include_once('components/head.php');
                                                         Alert Message here..
                                                     </div>
                                                     <form class="dz-form pb-3" id="adminLogin">
-                                                        <h3 class="form-title m-t0">Dbandzee Admin Login</h3>
+                                                        <h3 class="form-title m-t0">Vivela Admin Login</h3>
                                                         <div class="dz-separator-outer m-b5">
                                                             <div class="dz-separator bg-primary style-liner"></div>
                                                         </div>
