@@ -40,7 +40,7 @@ include 'includes/header.php';
           <div class="cat"><?php echo e($prd['category_name'] ?? 'Collection'); ?></div>
           <h3><?php echo e($prd['name']); ?></h3>
           <p class="desc"><?php echo e($prd['description']); ?></p>
-          <div class="price"><?php echo formatNaira($prd['price']); ?></div>
+          <div class="price">$<?php echo $prd['price']; ?></div>
           <a class="order-btn" href="<?php echo whatsappOrderLink($prd['name']); ?>" target="_blank" rel="noopener">Order Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       <?php endforeach; ?>
